@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -39,7 +39,8 @@ def generate_launch_description():
         DeclareLaunchArgument('semantic_map', default_value='',
                               description='semantic_*.yaml para empezar con ese mapa'),
 
-        IncludeLaunchDescription(
+        # Scoped so its rviz:=false doesn't overwrite our 'rviz' argument
+        GroupAction(scoped=True, actions=[IncludeLaunchDescription(
             PythonLaunchDescriptionSource(PathJoinSubstitution(
                 [gazebo, 'launch', 'go2w_gis.launch.py'])),
             launch_arguments={
@@ -49,7 +50,7 @@ def generate_launch_description():
                 'yaw': LaunchConfiguration('yaw'),
                 'gui': LaunchConfiguration('gui'),
                 'rviz': 'false',
-            }.items()),
+            }.items())]),
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(PathJoinSubstitution(
