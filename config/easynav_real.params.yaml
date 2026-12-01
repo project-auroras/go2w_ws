@@ -52,7 +52,16 @@ controller_node:
 localizer_node:
   ros__parameters:
     use_sim_time: false
-    localizer_types: [fusion]
+    # odom: robot_pose = FAST-LIO /odom as it comes, map -> odom fixed (identity). FAST-LIO is the
+    # robot's only localization; the fusion UKF below, fed only with /odom twist, put robot_pose
+    # ~0.17 s behind in turns (yaw p95 10 deg, replay of N2 2026-11-30, docs/validation/results/)
+    # and stopped the N2 returns 15-20 deg off. [fusion] still works for comparison
+    localizer_types: [odom]
+    odom:
+      rt_freq: 50.0
+      freq: 5.0
+      plugin: go2w_odom_localizer/OdomLocalizer
+      odom_topic: /odom
     fusion:
       rt_freq: 50.0
       freq: 5.0

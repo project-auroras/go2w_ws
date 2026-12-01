@@ -1,0 +1,11 @@
+<class_libraries>
+  <library path="go2w_odom_localizer">
+    <class name="go2w_odom_localizer/OdomLocalizer" type="go2w_odom_localizer::OdomLocalizer"
+      base_class_type="easynav::LocalizerMethodBase">
+      <description>
+      robot_pose = the odometry (FAST-LIO /odom) as it comes, map -> odom fixed (identity by
+      default, or set with /initialpose). For a robot whose odometry is its only localization.
+      </description>
+    </class>
+  </library>
+</class_libraries>

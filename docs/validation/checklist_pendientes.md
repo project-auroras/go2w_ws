@@ -28,7 +28,7 @@ cd ~/go2w_provisional
 git status                      # tiene que estar limpio y en test/validation
 git pull                        # sin internet: scripts/nx_internet.sh (ver README principal)
 git log -1 --oneline            # 269cf82 o posterior
-colcon build --symlink-install --packages-select go2w_bringup
+colcon build --symlink-install --packages-select go2w_bringup go2w_odom_localizer
 ```
 
 Encender, y mientras el L1 se calienta (~30 min antes de L3/L4/L5) hacer primero EasyNav, que no necesita precisión de escala.

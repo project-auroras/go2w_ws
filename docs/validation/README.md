@@ -73,7 +73,7 @@ Arranque: `ros2 run easynav_system system_main --ros-args --params-file config/e
 | N4 | Persona (`nav`) | Una persona se cruza a ~2 m durante `send_goal.py 5` | se detiene o la esquiva |
 | N5 | Resistencia (`nav`, 10 min) | `for i in $(seq 10); do scripts/validation/send_goal.py 5 --back; done` | 100 % FINISHED, temperatura ≤ 80 °C |
 
-El error final de N2 se mide en `odom` (lo que cree el localizador). El error real lo da L4: es la deriva de FAST-LIO.
+El localizador es `go2w_odom_localizer`: `robot_pose` es la odometría de FAST-LIO tal cual y `map->odom` es fijo, así que el error final de N2 es el mismo en `map` y en `odom`. Lo que no ve es la deriva de FAST-LIO, que la da L4. Por qué no `fusion`: [results/2026-12-01_localizer.md](results/2026-12-01_localizer.md).
 
 ### Hardware (NX, todas las pruebas)
 
