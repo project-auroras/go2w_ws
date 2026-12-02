@@ -18,6 +18,17 @@ Métricas de hardware y de ROS de las pruebas: se graban en el mismo rosbag que 
 ros2 launch go2w_metrics metrics.launch.py jetson:=true
 ```
 
+**Solo lo imprescindible** (lo más ligero, para no cargar el robot):
+
+```bash
+ros2 launch go2w_metrics metrics.launch.py jetson:=true vitals:=false rate:=1.0 jetson_interval_ms:=1000  # NX: solo tegrastats
+ros2 launch go2w_metrics metrics.launch.py minimal:=true rate:=1.0                                     # portátil
+```
+
+- NX: CPU, GPU, RAM, temperaturas y consumo, todo de `tegrastats` (`/jetson/stats`), sin `ros2_vitals`.
+- Portátil: CPU, RAM, temperatura y GPU (YOLO) en `/vitals/status`, sin el escaneo de procesos (lo más caro: `/proc` + `ss`), red ni disco. `processes.csv` y `network.csv` no se generan.
+- Frecuencia y latencia de los topics no necesitan nada lanzado: salen del propio bag.
+
 **Portátil**: `scripts/record_tests.sh` ya lanza `metrics.launch.py` y graba `/vitals/status` y `/jetson/stats`.
 
 **CSV** de un bag (en el contenedor):
