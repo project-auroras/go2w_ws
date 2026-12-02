@@ -1,4 +1,4 @@
-# Navegación semántica con el modelo propio (models/yolo26m_datasetFinal.onnx, 47 clases).
+# Navegación semántica con el modelo propio (models/yolo26m_datasetFinal_coco.onnx, 47 clases).
 # Clases útiles para navegar: Row (surco), Trace (rodada), Trunk (tronco), Post (poste),
 # Pothole (bache), Puddle (charco). Las dinámicas (person, animales) no van al mapa.
 semantic_mapper:

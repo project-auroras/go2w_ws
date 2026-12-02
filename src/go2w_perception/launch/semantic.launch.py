@@ -11,7 +11,7 @@ from go2w_perception.camera_source import camera_and_yolo, declare_source_argume
 def generate_launch_description():
     """Navegación semántica con la RealSense real: YOLO (modelo propio) + mapa semántico.
 
-    YOLO usa models/yolo26m_datasetFinal.onnx. source:=camera (NX, por defecto) | wifi
+    YOLO usa models/yolo26m_datasetFinal_coco.onnx. source:=camera (NX, por defecto) | wifi
     (portátil): ver go2w_perception/camera_source.py.
     semantic_mapper, semantic_goal y row_follower trabajan en el frame map, que publica
     EasyNav (en la NX). Sin EasyNav, map_tf:=true publica map = odom (lo mismo que hace

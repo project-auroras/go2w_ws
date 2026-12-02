@@ -240,7 +240,7 @@ ros2 launch go2w_perception people.launch.py source:=wifi follower:=true max_lin
 
 ## 10. Navegación semántica (modelo propio)
 
-Nodos para navegar con un modelo YOLO26 entrenado con clases propias (`models/yolo26m_datasetFinal.onnx`: Row, Trace, Trunk, Post, Pothole, Puddle, person, animales y frutas). `yolo_ros` lo carga con `model_path`. El modelo se exportó sin NMS, así que lo aplica `yolo_ros`, y las clases las lee de los metadatos del ONNX.
+Nodos para navegar con un modelo YOLO26 entrenado con clases propias (`models/yolo26m_datasetFinal_coco.onnx`: Row, Trace, Trunk, Post, Pothole, Puddle, person, animales y frutas). `yolo_ros` lo carga con `model_path`. El modelo se exportó sin NMS, así que lo aplica `yolo_ros`, y las clases las lee de los metadatos del ONNX.
 
 | Nodo | Entrada | Salida |
 |---|---|---|
@@ -259,7 +259,7 @@ Mismo montaje que el sigue-personas (paso 9): la cámara y EasyNav en la NX. YOL
 
 **Preparación**
 
-- El modelo no está en git. Cópialo a `models/` del repo en el equipo que ejecuta YOLO: `scp yolo26m_datasetFinal.onnx <equipo>:~/go2w_ws/models/`.
+- El modelo no está en git. Cópialo a `models/` del repo en el equipo que ejecuta YOLO: `scp yolo26m_datasetFinal_coco.onnx <equipo>:~/go2w_ws/models/`.
 - En la NX y en el portátil hay que tener esta rama: EasyNav usa `config/easynav_real.params.yaml` y el mapa `go2w_bringup/maps/flat_40m.navmap`.
 - Portátil, dentro del contenedor: `colcon build --symlink-install --packages-select go2w_perception && source scripts/env.sh`.
 - La GPU del portátil (RTX 50xx, CUDA 13) va bien. En un PC con una GPU que CUDA 13 no soporta (por ejemplo una GTX 950), YOLO cae a CPU (~7 imágenes/s), que basta para ir a 0,3 m/s.

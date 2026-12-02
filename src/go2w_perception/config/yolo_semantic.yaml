@@ -1,5 +1,5 @@
 # yolo_ros con la RealSense del Go2-W y el modelo propio de navegación semántica
-# (semantic.launch.py). Igual que yolo_people.yaml pero con models/yolo26m_datasetFinal.onnx
+# (semantic.launch.py). Igual que yolo_people.yaml pero con models/yolo26m_datasetFinal_coco.onnx
 # (47 clases: Row, Trace, Trunk, Post, Pothole, Puddle, person, animales, frutas). El modelo no
 # está en git: copiarlo a models/ del repo en el equipo que ejecuta YOLO.
 # Las posiciones 3D salen en base_link: x delante, y izquierda, z arriba.
@@ -18,9 +18,10 @@
       depth_reliability: 1
     detection:
       plugin: yolo_ros/DetectionPlugin
-      model_path: models/yolo26m_datasetFinal.onnx
-      # bajo para la primera prueba: ver con class_stats qué puntuaciones da en el campo
-      threshold: 0.35
+      model_path: models/yolo26m_datasetFinal_coco.onnx
+      # 0.45 tras probar con los bags del cercado (2026-12-01): quita casi todos los cat y
+      # Pothole falsos y mantiene Post (~0.5). No basta para los Bear falsos en arbustos (hasta 0.74)
+      threshold: 0.45
       iou: 0.45
       n_threads: -1
       img_width: 640
