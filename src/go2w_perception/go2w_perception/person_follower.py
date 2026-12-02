@@ -473,9 +473,12 @@ class PersonFollower(Node):
 
         if self.state == LOST:
             self.brake()
-            if self.search_enabled and t - self.last_seen > self.search_delay:
-                self.start_search(t)
-            elif t - self.last_seen > self.lost_timeout:
+            # Búsqueda desactivada: al perderla ya no gira sobre sí mismo, solo frena y
+            # espera a que vuelva a aparecer. Para recuperarla, descomentar estas dos
+            # líneas, cambiar el 'if' de abajo por 'elif' y poner search_enabled: true.
+            # if self.search_enabled and t - self.last_seen > self.search_delay:
+            #     self.start_search(t)
+            if t - self.last_seen > self.lost_timeout:
                 self.state = IDLE
             return
 

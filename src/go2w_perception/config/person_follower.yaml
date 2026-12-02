@@ -34,8 +34,9 @@ person_follower:
     reacquire_radius: 1.0       # m: si el tracker le cambia el ID, se engancha a la
                                 # detección que aparezca a menos de esto de donde estaba
     max_start_distance: 3.0     # m: al empezar solo elige personas a menos de esto
-    # Búsqueda: si la pierde, gira sobre sí mismo hacia el lado por el que se fue
-    search_enabled: true
+    # Búsqueda: si la pierde, gira sobre sí mismo hacia el lado por el que se fue.
+    # DESACTIVADA: comentada en person_follower.py (control); al perderla solo frena y espera
+    search_enabled: false
     search_delay: 1.5           # s sin verla -> empieza a girar (a los stop_timeout ya ha frenado)
     search_angular: 0.6         # rad/s (una vuelta en ~10 s)
     search_timeout: 20.0        # s girando sin encontrar a nadie -> se para
